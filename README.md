@@ -1,6 +1,6 @@
 # Abdalrahman Amr — Resume
 
-Backend & Cloud Engineer building production systems with Node.js, NestJS, TypeScript, PostgreSQL, AWS, and Cloudflare. Experience spans backend architecture, reliable asynchronous processing, payment integrations, real-time services, and production operations.
+Backend Software Engineer building production systems with Node.js, NestJS, TypeScript, PostgreSQL, AWS, and Cloudflare. Experience spans backend architecture, reliable asynchronous processing, payment integrations, real-time services, and production operations.
 
 This repository maintains my resume in LaTeX, with automated PDF builds and versioned releases.
 
