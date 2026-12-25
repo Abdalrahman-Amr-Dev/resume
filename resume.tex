@@ -35,13 +35,14 @@ Damietta, Egypt | +20 115 827 7509 | \href{mailto:abdalrahman.amr.dev@gmail.com}
 Backend-focused software engineer building and operating production systems with Node.js, NestJS, TypeScript, and PostgreSQL. Designs reliable asynchronous workflows, payment integrations, and real-time services, with hands-on AWS and Cloudflare infrastructure experience. Leads backend design and delivery, guides code reviews, and investigates production reliability, database performance, and cloud security.
 
 \section{Technical Skills}
-\textbf{Languages \& Frameworks:} TypeScript, JavaScript, SQL, Python; Node.js, NestJS, Express, Hono\\
+\textbf{Languages \& Frameworks:} TypeScript, JavaScript, SQL, Python; Node.js, NestJS, Express, Hono, Flask\\
 \textbf{Backend \& APIs:} REST, GraphQL, Apollo Server, DataLoader, WebSockets, Socket.IO, SSE\\
-\textbf{Databases \& Caching:} PostgreSQL, TypeORM, MongoDB, Redis (Streams, Lua); migrations, indexing, transactions\\
+\textbf{Databases \& Caching:} PostgreSQL, TypeORM, MongoDB, Redis (Streams, Lua); migrations, transactions\\
 \textbf{Distributed Systems:} Transactional outbox, BullMQ, Redis Pub/Sub, idempotency, PostgreSQL advisory locks\\
 \textbf{Cloud \& Infrastructure:} AWS (EC2, RDS, S3, CloudFront, Lambda, Lambda@Edge, ECR, IAM, CloudTrail); Cloudflare Workers, WAF, Access; Docker, Linux, Nginx, PM2, TLS\\
 \textbf{Observability \& Delivery:} Grafana, Loki, pgbench, k6; Git, Bitbucket Pipelines, GitHub Actions, unit testing\\
 \textbf{Integrations:} Stripe, Agora RTC, Stream Chat, Firebase Cloud Messaging, Sumsub, OpenAI, Gemini\\
+\textbf{Computer Vision:} YOLOv8, OpenCV, ONNX Runtime\\
 \textbf{Frontend:} Next.js, React, Astro
 
 \section{Professional Experience}
@@ -75,7 +76,7 @@ Backend-focused software engineer building and operating production systems with
 
 \project{Mindmore --- Consultation Platform}{https://mindmore.co.uk/}{2026}
 \begin{itemize}
-\item Implemented scheduled, instant, and group consultations with participant and availability checks; organized the NestJS/GraphQL consultation domain into five feature modules.
+\item Implemented scheduled, instant, and group consultations with participant and availability checks.
 \item Integrated Stripe payments, tax calculation, currency conversion, and webhooks to synchronize payment state; added Sumsub identity verification and event-driven provider onboarding.
 \item Built provider-independent Stream Chat and Agora RTC gateways using ports and adapters, signed webhook validation, and consultation call states for participant joins, termination, and rejoining.
 \item Strengthened transactional outbox processing with webhook deduplication, processing leases, and failure handling; moved external API calls outside database transactions.
@@ -85,19 +86,25 @@ Backend-focused software engineer building and operating production systems with
 \project{Workens --- Business Platform}{https://workens.com}{2026}
 \begin{itemize}
 \item Built private media delivery using S3, Lambda@Edge authorization, image processing, and CloudFront caching.
-\item Migrated frontend hosting from VPS infrastructure to serverless delivery and the database to Amazon RDS for PostgreSQL; tuned database configuration for available compute and storage.
+\item Migrated frontend hosting from VPS to serverless and the database to a tuned Amazon RDS for PostgreSQL.
 \item Benchmarked PostgreSQL with pgbench at 10--200 concurrent clients and load-tested application endpoints with k6 at 50 and 200 virtual users to investigate throughput, latency, and bottlenecks.
 \item Configured Bitbucket Pipelines merge checks for linting, types, unit tests, security scans, builds, and PR reviews.
 \end{itemize}
 
+\textbf{Camera Hub --- AI Video Monitoring}\hfill 2026\par
+\begin{itemize}
+\item Built a Python/Flask server detecting fire/smoke (YOLOv8), faces, and license plates on live camera streams.
+\item Fine-tuned the fire/smoke model on CCTV imagery in Google Colab and exported it to ONNX; integrated live detections and alerts into the NestJS/React prototype, built with another developer.
+\end{itemize}
+
 \project{Tatmeen}{https://tatmeen.sa}{2026}
 \begin{itemize}
-\item Resolved production payment gateway and contract-signing issues; implemented S3/CloudFront asset delivery, on-demand image resizing, Cloudflare Workers edge logic, and automated deployments.
+\item Resolved production payment and contract-signing issues; built S3/CloudFront delivery and Workers edge logic.
 \end{itemize}
 
 \project{Ajmal --- Event-Driven Notifications}{https://ajmal.app}{2026}
 \begin{itemize}
-\item Designed an e-commerce notification engine and moved behavioral triggers into Redis-backed BullMQ jobs, separating notification processing from synchronous requests.
+\item Designed an e-commerce notification engine that runs behavioral triggers as Redis-backed BullMQ jobs.
 \end{itemize}
 
 \section{Production Engineering}
@@ -105,7 +112,7 @@ Backend-focused software engineer building and operating production systems with
 \item Used PostgreSQL transactions and advisory locks to protect state transitions under concurrent operations.
 \item Contributed to AWS security incident remediation: revoked compromised credentials, reviewed IAM permissions and CloudTrail activity, and strengthened access controls through MFA and IAM roles where appropriate.
 \item Added per-user API rate limits and tightened limits on public authentication and upload operations.
-\item Investigated backend errors and resource bottlenecks using Grafana, Loki, request timing, and database/Redis monitoring; configured Nginx and SSE endpoints for long-lived connections.
+\item Investigated backend errors and bottlenecks using Grafana, Loki, request timing, and database/Redis monitoring.
 \end{itemize}
 
 \section{Open Source Contributions}
@@ -117,10 +124,9 @@ Reported a transitive js-yaml vulnerability with reproduction steps and a propos
 \section{Education}
 \textbf{Damietta University}\hfill 2023 -- Expected 2027\\
 Bachelor of Science in Computer Science (AI Engineering) | Damietta, Egypt\\
-\textbf{AI Coursework:} Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, Natural Language Processing, Image Processing, Robotics\\
+\textbf{AI Coursework:} Machine Learning, Deep Learning, Computer Vision, NLP, Image Processing, Robotics\\
 \textbf{CS Coursework:} Data Structures, Algorithms, Databases, System Architecture, Web Security, Cloud Computing
 
 \section{Honors \& Awards}
-\textbf{8th Place --- ICPC ECPC Qualifications, Day 3}\hfill Jul 2024\\
-Represented Damietta University in the 2024 ICPC ECPC Qualifications Collegiate Programming Contest.
+\textbf{8th Place --- ICPC ECPC Qualifications, Day 3}\hfill Jul 2024
 \end{document}
