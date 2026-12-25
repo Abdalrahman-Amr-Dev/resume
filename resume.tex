@@ -36,7 +36,7 @@ Backend-focused software engineer building and operating production systems with
 
 \section{Technical Skills}
 \textbf{Languages \& Frameworks:} TypeScript, JavaScript, SQL, Python; Node.js, NestJS, Express, Hono, Flask\\
-\textbf{Backend \& APIs:} REST, GraphQL, Apollo Server, DataLoader, WebSockets, Socket.IO, SSE\\
+\textbf{Backend \& APIs:} REST, GraphQL, Apollo Server, DataLoader, WebSockets, Socket.IO, SSE, OAuth 2.0\\
 \textbf{Databases \& Caching:} PostgreSQL, TypeORM, MongoDB, Redis (Streams, Lua); migrations, transactions\\
 \textbf{Distributed Systems:} Transactional outbox, BullMQ, Redis Pub/Sub, idempotency, PostgreSQL advisory locks\\
 \textbf{Cloud \& Infrastructure:} AWS (EC2, RDS, S3, CloudFront, Lambda, Lambda@Edge, ECR, IAM, CloudTrail); Cloudflare Workers, WAF, Access; Docker, Linux, Nginx, PM2, TLS\\
@@ -79,7 +79,7 @@ Backend-focused software engineer building and operating production systems with
 \item Implemented scheduled, instant, and group consultations with participant and availability checks.
 \item Integrated Stripe payments, tax calculation, currency conversion, and webhooks to synchronize payment state; added Sumsub identity verification and event-driven provider onboarding.
 \item Built provider-independent Stream Chat and Agora RTC gateways using ports and adapters, signed webhook validation, and consultation call states for participant joins, termination, and rejoining.
-\item Strengthened transactional outbox processing with webhook deduplication, processing leases, and failure handling; moved external API calls outside database transactions.
+\item Strengthened transactional outbox processing with webhook deduplication, leases, and failure handling.
 \item Added integration unit tests and CI checks; automated marketing website deployments on Cloudflare Workers.
 \end{itemize}
 
@@ -87,8 +87,15 @@ Backend-focused software engineer building and operating production systems with
 \begin{itemize}
 \item Built private media delivery using S3, Lambda@Edge authorization, image processing, and CloudFront caching.
 \item Migrated frontend hosting from VPS to serverless and the database to a tuned Amazon RDS for PostgreSQL.
-\item Benchmarked PostgreSQL with pgbench at 10--200 concurrent clients and load-tested application endpoints with k6 at 50 and 200 virtual users to investigate throughput, latency, and bottlenecks.
+\item Benchmarked PostgreSQL with pgbench (10--200 clients) and load-tested endpoints with k6 (50 and 200 users).
 \item Configured Bitbucket Pipelines merge checks for linting, types, unit tests, security scans, builds, and PR reviews.
+\end{itemize}
+
+\project{Dilx --- Website \& Admin Dashboard Platform}{https://dilx.com}{2026}
+\begin{itemize}
+\item Built NestJS 12 GraphQL dashboard APIs for jobs, applications, and a bilingual article CMS with presigned S3 uploads, plus REST APIs for website content and forms protected by Cloudflare Turnstile.
+\item Deployed the Next.js website to Cloudflare Workers using OpenNext, with staging and production CI/CD.
+\item Led production hardening across security, performance, and observability: Redis-backed rate limiting, security headers, dependency patching, database indexing, health checks, and structured logging.
 \end{itemize}
 
 \textbf{Camera Hub --- AI Video Monitoring}\hfill 2026\par
@@ -100,11 +107,6 @@ Backend-focused software engineer building and operating production systems with
 \project{Tatmeen}{https://tatmeen.sa}{2026}
 \begin{itemize}
 \item Resolved production payment and contract-signing issues; built S3/CloudFront delivery and Workers edge logic.
-\end{itemize}
-
-\project{Ajmal --- Event-Driven Notifications}{https://ajmal.app}{2026}
-\begin{itemize}
-\item Designed an e-commerce notification engine that runs behavioral triggers as Redis-backed BullMQ jobs.
 \end{itemize}
 
 \section{Production Engineering}
