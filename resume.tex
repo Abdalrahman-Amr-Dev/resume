@@ -68,9 +68,9 @@ Backend-focused software engineer building and operating production systems with
 \item Built a traineeship platform covering applications, enrollment, session attendance, versioned submissions, and certificates, with transactional approvals and BullMQ notifications sent after commit.
 \item Developed an assignment module with reusable templates, submissions, mentor reviews, and activity history, enforcing global, department, and participant-level access.
 \item Built a NestJS Model Context Protocol (MCP) server exposing 46 Zod-validated tools over existing access controls, secured with OAuth 2.0, PKCE, Redis-backed token rotation, and refresh-token replay protection.
-\item Designed direct-to-S3 uploads with file type and size validation in a Go-based AWS Lambda deployed from ECR; coordinated real-time upload status updates through Redis and SSE.
+\item Owned the AWS architecture for direct-to-S3 multipart uploads with presigned URLs: built a Go Lambda, deployed from ECR, that validates file size and type after upload and blocks rejected files from use; added Intelligent-Tiering storage, Terraform-defined cleanup of incomplete uploads, and live status via Redis and SSE.
 \item Built direct, group, and private job-applicant chats with attachments, notifications, and automatic participant updates; developed tooling to migrate Stream Chat users and channel memberships to account-level IDs.
-\item Developed NestJS/GraphQL services and frontend features for CRM, project management, attendance, and recruitment with configurable global, team, and ownership-scoped access controls.
+\item Developed CRM, project, attendance, and recruitment features with global, team, and ownership-scoped access.
 \end{itemize}
 
 \project{Mindmore --- Consultation Platform}{https://mindmore.co.uk/}{2026}
