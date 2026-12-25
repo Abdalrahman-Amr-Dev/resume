@@ -36,11 +36,11 @@ Backend-focused software engineer building and operating production systems with
 
 \section{Technical Skills}
 \textbf{Languages \& Frameworks:} TypeScript, JavaScript, SQL, Python; Node.js, NestJS, Express, Hono\\
-\textbf{Backend \& APIs:} REST, GraphQL, Apollo Server, DataLoader, WebSockets, Server-Sent Events (SSE)\\
-\textbf{Databases \& Caching:} PostgreSQL, TypeORM, MongoDB, Mongoose, Redis; migrations, indexing, transactions\\
-\textbf{Distributed Systems:} Transactional outbox, BullMQ, Redis Pub/Sub, idempotency, webhook deduplication, PostgreSQL advisory locks; AWS SQS evaluation\\
+\textbf{Backend \& APIs:} REST, GraphQL, Apollo Server, DataLoader, WebSockets, Socket.IO, SSE\\
+\textbf{Databases \& Caching:} PostgreSQL, TypeORM, MongoDB, Redis (Streams, Lua); migrations, indexing, transactions\\
+\textbf{Distributed Systems:} Transactional outbox, BullMQ, Redis Pub/Sub, idempotency, PostgreSQL advisory locks\\
 \textbf{Cloud \& Infrastructure:} AWS (EC2, RDS, S3, CloudFront, Lambda, Lambda@Edge, ECR, IAM, CloudTrail); Cloudflare Workers, WAF, Access; Docker, Linux, Nginx, PM2, TLS\\
-\textbf{Observability \& Delivery:} Grafana, Loki, pgbench, k6; Git, Bitbucket Pipelines, GitHub Actions, CI/CD, unit testing, code review\\
+\textbf{Observability \& Delivery:} Grafana, Loki, pgbench, k6; Git, Bitbucket Pipelines, GitHub Actions, unit testing\\
 \textbf{Integrations:} Stripe, Agora RTC, Stream Chat, Firebase Cloud Messaging, Sumsub, OpenAI, Gemini\\
 \textbf{Frontend:} Next.js, React, Astro
 
@@ -61,6 +61,18 @@ Backend-focused software engineer building and operating production systems with
 \end{itemize}
 
 \section{Selected Projects}
+\project{Baianat Space --- Business \& Collaboration Platform}{https://space.baianat.com}{2025 -- 2026}
+\begin{itemize}
+\item Built a real-time collaborative whiteboard backend with Socket.IO and a Redis adapter for multi-instance rooms, supporting live cursors, soft edit locks, and authorized board access.
+\item Designed a durable edit pipeline using Redis Streams and atomic Lua scripts for idempotent writes, reconnect catch-up, and automatic S3 saves with retries; added version history and restore.
+\item Built a traineeship platform covering applications, enrollment, session attendance, versioned submissions, and certificates, with transactional approvals and BullMQ notifications sent after commit.
+\item Developed an assignment module with reusable templates, submissions, mentor reviews, and activity history, enforcing global, department, and participant-level access.
+\item Built a NestJS Model Context Protocol (MCP) server exposing 46 Zod-validated tools over existing access controls, secured with OAuth 2.0, PKCE, Redis-backed token rotation, and refresh-token replay protection.
+\item Designed direct-to-S3 uploads with file type and size validation in a Go-based AWS Lambda deployed from ECR; coordinated real-time upload status updates through Redis and SSE.
+\item Built direct, group, and private job-applicant chats with attachments, notifications, and automatic participant updates; developed tooling to migrate Stream Chat users and channel memberships to account-level IDs.
+\item Developed NestJS/GraphQL services and frontend features for CRM, project management, attendance, and recruitment with configurable global, team, and ownership-scoped access controls.
+\end{itemize}
+
 \project{Mindmore --- Consultation Platform}{https://mindmore.co.uk/}{2026}
 \begin{itemize}
 \item Implemented scheduled, instant, and group consultations with participant and availability checks; organized the NestJS/GraphQL consultation domain into five feature modules.
@@ -70,24 +82,12 @@ Backend-focused software engineer building and operating production systems with
 \item Added integration unit tests and CI checks; automated marketing website deployments on Cloudflare Workers.
 \end{itemize}
 
-\newpage
 \project{Workens --- Business Platform}{https://workens.com}{2026}
 \begin{itemize}
-\item Built private media delivery using S3, Lambda@Edge authorization, on-demand image processing, and CloudFront caching.
+\item Built private media delivery using S3, Lambda@Edge authorization, image processing, and CloudFront caching.
 \item Migrated frontend hosting from VPS infrastructure to serverless delivery and the database to Amazon RDS for PostgreSQL; tuned database configuration for available compute and storage.
 \item Benchmarked PostgreSQL with pgbench at 10--200 concurrent clients and load-tested application endpoints with k6 at 50 and 200 virtual users to investigate throughput, latency, and bottlenecks.
-\item Configured Bitbucket Pipelines and merge requirements for linting, type checks, unit tests, security scans, builds, and automated pull request reviews.
-\end{itemize}
-
-\project{Baianat Space --- Business \& Collaboration Platform}{https://space.baianat.com}{2025 -- 2026}
-\begin{itemize}
-\item Developed NestJS/GraphQL backend services and frontend features for CRM, project management, attendance, and collaboration; implemented configurable global, team, and ownership-scoped access controls.
-\item Designed direct-to-S3 uploads with file type and size validation in a Go-based AWS Lambda deployed from ECR; coordinated real-time upload status updates through Redis and SSE.
-\item Built direct and group chat with attachments and push notifications, and developed tooling to migrate Stream Chat users and channel memberships to account-level IDs.
-\item Modeled job postings and applications and built private applicant chats with GraphQL access checks, automatic participant updates, attachment controls, and notifications.
-\item Built a shared NestJS Model Context Protocol (MCP) server for Codex with OAuth 2.0, PKCE, Redis-backed token rotation, and refresh-token replay protection.
-\item Exposed 42 Zod-validated MCP tools for projects, teams, tasks, subtasks, sprints, and contributions, reusing GraphQL resolvers and existing access controls.
-\item Automated staging and production CI/CD, security checks, and database migrations; added activity tracking and background notifications for business workflows.
+\item Configured Bitbucket Pipelines merge checks for linting, types, unit tests, security scans, builds, and PR reviews.
 \end{itemize}
 
 \project{Tatmeen}{https://tatmeen.sa}{2026}
@@ -100,28 +100,25 @@ Backend-focused software engineer building and operating production systems with
 \item Designed an e-commerce notification engine and moved behavioral triggers into Redis-backed BullMQ jobs, separating notification processing from synchronous requests.
 \end{itemize}
 
-\project{Cloudflare Hono Waitlist Template}{https://github.com/Abdalrahman-Amr-Dev/cloudflare-hono-waitlist-template}{2026}
-\begin{itemize}
-\item Built an Astro/React frontend and Hono API on Cloudflare Workers with health checks, Cloudflare Access JWT/JWKS validation, and Wrangler staging and production deployments.
-\end{itemize}
-
 \section{Production Engineering}
 \begin{itemize}
-\item Used PostgreSQL transactions and advisory locks to coordinate concurrent operations and protect state transitions.
+\item Used PostgreSQL transactions and advisory locks to protect state transitions under concurrent operations.
 \item Contributed to AWS security incident remediation: revoked compromised credentials, reviewed IAM permissions and CloudTrail activity, and strengthened access controls through MFA and IAM roles where appropriate.
+\item Added per-user API rate limits and tightened limits on public authentication and upload operations.
 \item Investigated backend errors and resource bottlenecks using Grafana, Loki, request timing, and database/Redis monitoring; configured Nginx and SSE endpoints for long-lived connections.
 \end{itemize}
 
 \section{Open Source Contributions}
 \textbf{\href{https://github.com/nestjs/docs.nestjs.com/pull/3497}{NestJS Documentation --- MikroORM v7 Compatibility}}\hfill 2026\\
-Submitted documentation updates covering explicit imports and migration guidance for decorators, entity managers, repositories, and MikroOrmModule.\\[3pt]
+Submitted documentation updates covering explicit imports and migration guidance for MikroORM v7.\\[3pt]
 \textbf{\href{https://github.com/nestjs/swagger/issues/4038}{NestJS Swagger --- Dependency Security Report}}\hfill 2026\\
-Reported a transitive js-yaml vulnerability with reproduction steps, the affected dependency tree, and a proposed remediation path.
+Reported a transitive js-yaml vulnerability with reproduction steps and a proposed remediation path.
 
 \section{Education}
 \textbf{Damietta University}\hfill 2023 -- Expected 2027\\
 Bachelor of Science in Computer Science (AI Engineering) | Damietta, Egypt\\
-\textbf{Coursework:} Data Structures, Algorithm Analysis, Database Management, System Architecture, Web Security, Cloud Computing
+\textbf{AI Coursework:} Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, Natural Language Processing, Image Processing, Robotics\\
+\textbf{CS Coursework:} Data Structures, Algorithms, Databases, System Architecture, Web Security, Cloud Computing
 
 \section{Honors \& Awards}
 \textbf{8th Place --- ICPC ECPC Qualifications, Day 3}\hfill Jul 2024\\
